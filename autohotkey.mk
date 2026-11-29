@@ -1,4 +1,4 @@
-AUTOHOTKEY-VERSION ?= 2.0.32
+AUTOHOTKEY-VERSION ?= 2.0.33
 # https://github.com/AutoHotkey/AutoHotkey
 
 ifndef AUTOHOTKEY-LOADED
