@@ -1,4 +1,4 @@
-TYPOS-VERSION ?= 1.52.2
+TYPOS-VERSION ?= 1.53.0
 # https://github.com/crate-ci/typos
 
 ifndef TYPOS-LOADED

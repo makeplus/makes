@@ -1,4 +1,4 @@
-VIMSCRIPT-VERSION ?= 0.12.6
+VIMSCRIPT-VERSION ?= 0.12.7
 # https://github.com/neovim/neovim
 
 ifndef VIMSCRIPT-LOADED

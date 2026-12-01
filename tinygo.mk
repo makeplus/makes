@@ -1,4 +1,4 @@
-TINYGO-VERSION ?= 0.44.0
+TINYGO-VERSION ?= 0.45.0
 # https://github.com/tinygo-org/tinygo
 
 ifndef TINYGO-LOADED
