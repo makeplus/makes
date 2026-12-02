@@ -151,9 +151,14 @@ defn cmd(url): |
       --tags \
       $url | \
     cut -d/ -f3 | \
-    grep -E '$tag-re' | \
+    grep -E '$(release-tag-re(url))' | \
     sed -E 's/^(Cabal-v|pandoc-cli-|bun-v|OTP-|[a-z]+-?)//; s/\.ROLLING$//' | \
     sort -V
+
+defn release-tag-re(url):
+  if url == 'https://github.com/k0sproject/k0s': +
+    '^v[0-9]+\.[0-9]+\.[0-9]+\+k0s\.[0-9]+$'
+    tag-re
 
 defn highest(list):
   list.filter(\(_)).$
