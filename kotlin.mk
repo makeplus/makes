@@ -1,4 +1,4 @@
-KOTLIN-VERSION ?= 2.4.21
+KOTLIN-VERSION ?= 2.5.0
 # https://github.com/JetBrains/kotlin
 
 ifndef KOTLIN-LOADED
