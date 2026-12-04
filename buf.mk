@@ -1,4 +1,4 @@
-BUF-VERSION ?= 1.75.0
+BUF-VERSION ?= 1.76.0
 
 ifndef BUF-LOADED
 BUF-LOADED := true

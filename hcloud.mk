@@ -1,4 +1,4 @@
-HCLOUD-VERSION ?= 1.72.0
+HCLOUD-VERSION ?= 1.72.1
 # https://github.com/hetznercloud/cli
 
 ifndef HCLOUD-LOADED

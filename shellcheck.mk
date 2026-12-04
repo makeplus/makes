@@ -1,4 +1,4 @@
-SHELLCHECK-VERSION ?= 0.11.0
+SHELLCHECK-VERSION ?= 0.12.0
 # https://github.com/koalaman/shellcheck
 
 ifndef SHELLCHECK-LOADED

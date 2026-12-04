@@ -1,4 +1,4 @@
-ELM-VERSION ?= 0.19.3
+ELM-VERSION ?= 0.19.4
 # https://github.com/elm/compiler
 
 ifndef ELM-LOADED
