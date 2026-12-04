@@ -6,10 +6,10 @@ PYTHON-LOADED := true
 $(if $(MAKES),,$(error Please 'include init.mk' first))
 include $(MAKES)/uv.mk
 
-OA-linux-arm64 := linux-aarch64-none
+OA-linux-arm64 := linux-aarch64-gnu
 OA-linux-int64 := linux-x86_64-gnu
 OA-macos-arm64 := macos-aarch64-none
-OA-macos-int64 := macos-x86_64-gnu
+OA-macos-int64 := macos-x86_64-none
 OA-windows-arm64 := windows-aarch64-none
 OA-windows-int64 := windows-x86_64-none
 
