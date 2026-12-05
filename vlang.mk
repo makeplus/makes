@@ -1,4 +1,4 @@
-VLANG-VERSION ?= 0.5.2
+VLANG-VERSION ?= 0.5.3
 # https://github.com/vlang/v
 
 ifndef VLANG-LOADED
