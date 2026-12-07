@@ -21,11 +21,15 @@ export LEIN_JVM_OPTS := \
   $(MAVEN-OPTS)
 
 LEIN-SRC := https://codeberg.org/leiningen/leiningen/raw/tag/$(LEIN-VERSION)
-# The GitHub mirror of the same tag, used when Codeberg is unavailable
+# The GitHub mirror of the same tag has the completion files, but its lein
+# script is a development snapshot. The fallback below sets the release
+# version and the checksum of its jar, which makes it the released script.
 LEIN-SRC-ALT := https://raw.githubusercontent.com/technomancy/leiningen
 LEIN-SRC-ALT := $(LEIN-SRC-ALT)/$(LEIN-VERSION)
 LEIN-DOWN := $(LEIN-SRC)/bin/lein
 LEIN-DOWN-ALT := $(LEIN-SRC-ALT)/bin/lein
+LEIN-JAR-SHA256 := \
+  5f5231f06c3c7924e3241e3dfa52885577fb44ddf8a9ea373d2c5e2f27217565
 
 LEIN-LOCAL := $(LOCAL-ROOT)/lein-$(LEIN-VERSION)
 LEIN := $(LEIN-LOCAL)/bin/lein
@@ -44,7 +48,10 @@ export PATH
 $(LEIN):: $(CLOJURE) $(MAVEN)
 	@$(ECHO) "* Installing 'lein' locally"
 	$Q mkdir -p $(LEIN-LOCAL)/bin
-	$Q curl+ $(LEIN-DOWN) > $@ || curl+ $(LEIN-DOWN-ALT) > $@
+	$Q curl+ $(LEIN-DOWN) > $@ || { \
+	  curl+ $(LEIN-DOWN-ALT) > $@ && \
+	  perl -pi -e "s/^(export LEIN_VERSION=).*/\$$1\"$(LEIN-VERSION)\"/; \
+	    s/^(export LEIN_CHECKSUM=).*/\$$1'$(LEIN-JAR-SHA256)'/" $@; }
 	$Q chmod +x $@
 	@$(ECHO)
 
