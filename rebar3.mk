@@ -1,4 +1,4 @@
-REBAR3-VERSION ?= 3.28.0
+REBAR3-VERSION ?= 3.28.1
 # https://github.com/erlang/rebar3
 
 ifndef REBAR3-LOADED
