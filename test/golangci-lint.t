@@ -18,12 +18,24 @@ inspect:
 	  'download=\$(GOLANGCI-LINT-DOWN)' \
 	  'executable=\$(GOLANGCI-LINT-EXE)' \
 	  'binary=\$(GOLANGCI-LINT)' \
+	  'version=\$(GOLANGCI-LINT-VERSION)' \
 	  'go-loaded=\$(GO-LOADED)'
 
 install: \$(SHELL-DEPS)
 	@command -v golangci-lint
 	@golangci-lint version
 MAKE
+
+# The version pinned in golangci-lint.mk
+default=$(
+  make --no-print-directory -f "$makefile" \
+    MAKES_LOCAL_DIR="$install_dir" OS-NAME=linux ARCH-NAME=int64 inspect |
+    while IFS='=' read -r key value; do
+      if [[ $key == version ]]; then
+        printf '%s\n' "$value"
+      fi
+    done
+)
 
 check_platform() {
   local os=$1 arch=$2 platform=$3 extension=$4 executable=$5
@@ -34,7 +46,7 @@ check_platform() {
       MAKES_LOCAL_DIR="$install_dir" \
       OS-NAME="$os" ARCH-NAME="$arch" inspect
   )
-  has "$out" "archive=golangci-lint-2.14.0-$platform.$extension" \
+  has "$out" "archive=golangci-lint-$default-$platform.$extension" \
     "$os-$arch selects the release archive"
   has "$out" "executable=$executable" \
     "$os-$arch selects $executable"
@@ -67,7 +79,7 @@ out=$(
     MAKES_LOCAL_DIR="$install_dir" GO=/unavailable/go \
     GO-VERSION=1.18.10 install
 )
-has "$out" 'releases/download/v2.14.0/' \
+has "$out" "releases/download/v$default/" \
   'Installation downloads the release binary with Go 1.18 selected'
 if [[ $out == *'/unavailable/go'* || $out == *'go install'* ]]; then
   fail 'Installation does not build or require Go'
@@ -81,15 +93,15 @@ if [[ -z ${slow-} ]]; then
   exit 0
 fi
 
-for version in 2.14.0 v2.14.0; do
+for version in "$default" "v$default"; do
   out=$(
     make --no-print-directory -f "$makefile" \
       MAKES_LOCAL_DIR="$install_dir" GO=/unavailable/go \
       GO-VERSION=1.18.10 GOLANGCI-LINT-VERSION="$version" install
   )
-  has "$out" "$install_dir/golangci-lint-2.14.0/bin/golangci-lint" \
+  has "$out" "$install_dir/golangci-lint-$default/bin/golangci-lint" \
     "Version $version installs in the normalized version directory"
-  has "$out" 'golangci-lint has version 2.14.0' \
+  has "$out" "golangci-lint has version $default" \
     "Version $version runs the release binary"
 done
 

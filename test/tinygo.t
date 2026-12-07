@@ -29,6 +29,17 @@ compile: \$(TINYGO)
 	@test -s \$(OUTPUT) && printf 'compiled-wasi\n'
 MAKE
 
+# The version pinned in tinygo.mk
+default=$(
+  make --no-print-directory -f "$work/Makefile" \
+    OS-NAME=linux ARCH-NAME=int64 inspect |
+    while IFS='=' read -r key value; do
+      if [[ $key == version ]]; then
+        printf '%s\n' "$value"
+      fi
+    done
+)
+
 check_platform() {
   local os=$1 arch=$2 archive=$3 executable=$4
   local out
@@ -43,15 +54,15 @@ check_platform() {
 }
 
 check_platform linux arm64 \
-  tinygo0.42.0.linux-arm64.tar.gz tinygo
+  "tinygo$default".linux-arm64.tar.gz tinygo
 check_platform linux int64 \
-  tinygo0.42.0.linux-amd64.tar.gz tinygo
+  "tinygo$default".linux-amd64.tar.gz tinygo
 check_platform macos arm64 \
-  tinygo0.42.0.darwin-arm64.tar.gz tinygo
+  "tinygo$default".darwin-arm64.tar.gz tinygo
 check_platform macos int64 \
-  tinygo0.42.0.darwin-amd64.tar.gz tinygo
+  "tinygo$default".darwin-amd64.tar.gz tinygo
 check_platform windows int64 \
-  tinygo0.42.0.windows-amd64.zip tinygo.exe
+  "tinygo$default".windows-amd64.zip tinygo.exe
 
 out=$(
   make --no-print-directory -f "$work/Makefile" \
@@ -91,9 +102,9 @@ output_file=$work/main.wasm
 printf 'package main\nfunc main() {}\n' > "$source_file"
 out=$(make --no-print-directory -f "$work/Makefile" \
   SOURCE="$source_file" OUTPUT="$output_file" compile)
-has "$out" "$work/local/tinygo-0.42.0/bin/tinygo" \
+has "$out" "$work/local/tinygo-$default/bin/tinygo" \
   'Found TinyGo in the versioned local installation'
-has "$out" 'tinygo version 0.42.0' 'Found TinyGo version 0.42.0'
+has "$out" "tinygo version $default" "Found TinyGo version $default"
 has "$out" 'compiled-wasi' 'TinyGo compiles a WASI program'
 
 done-testing
