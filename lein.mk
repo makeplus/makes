@@ -20,16 +20,20 @@ export LEIN_JVM_OPTS := \
   -XX:TieredStopAtLevel=1 \
   $(MAVEN-OPTS)
 
-LEIN-DOWN := https://codeberg.org/leiningen/leiningen/raw/tag
-LEIN-DOWN := $(LEIN-DOWN)/$(LEIN-VERSION)/bin/lein
+LEIN-SRC := https://codeberg.org/leiningen/leiningen/raw/tag/$(LEIN-VERSION)
+# The GitHub mirror of the same tag, used when Codeberg is unavailable
+LEIN-SRC-ALT := https://raw.githubusercontent.com/technomancy/leiningen
+LEIN-SRC-ALT := $(LEIN-SRC-ALT)/$(LEIN-VERSION)
+LEIN-DOWN := $(LEIN-SRC)/bin/lein
+LEIN-DOWN-ALT := $(LEIN-SRC-ALT)/bin/lein
 
 LEIN-LOCAL := $(LOCAL-ROOT)/lein-$(LEIN-VERSION)
 LEIN := $(LEIN-LOCAL)/bin/lein
 LEIN-COMP-BASH := $(LOCAL-SHARE)/bash-completion/completions/lein
 LEIN-COMP-ZSH := $(LOCAL-SHARE)/zsh/site-functions/_lein
 LEIN-COMP := $(LEIN-COMP-BASH) $(LEIN-COMP-ZSH)
-LEIN-COMP-DOWN := https://codeberg.org/leiningen/leiningen/raw/tag
-LEIN-COMP-DOWN := $(LEIN-COMP-DOWN)/$(LEIN-VERSION)
+LEIN-COMP-DOWN := $(LEIN-SRC)
+LEIN-COMP-DOWN-ALT := $(LEIN-SRC-ALT)
 
 SHELL-DEPS += $(LEIN) $(LEIN-COMP)
 
@@ -40,16 +44,18 @@ export PATH
 $(LEIN):: $(CLOJURE) $(MAVEN)
 	@$(ECHO) "* Installing 'lein' locally"
 	$Q mkdir -p $(LEIN-LOCAL)/bin
-	$Q curl+ $(LEIN-DOWN) > $@
+	$Q curl+ $(LEIN-DOWN) > $@ || curl+ $(LEIN-DOWN-ALT) > $@
 	$Q chmod +x $@
 	@$(ECHO)
 
 $(LEIN-COMP-BASH):
 	$Q mkdir -p $(@D)
-	$Q curl+ $(LEIN-COMP-DOWN)/bash_completion.bash > $@
+	$Q curl+ $(LEIN-COMP-DOWN)/bash_completion.bash > $@ || \
+	  curl+ $(LEIN-COMP-DOWN-ALT)/bash_completion.bash > $@
 
 $(LEIN-COMP-ZSH):
 	$Q mkdir -p $(@D)
-	$Q curl+ $(LEIN-COMP-DOWN)/zsh_completion.zsh > $@
+	$Q curl+ $(LEIN-COMP-DOWN)/zsh_completion.zsh > $@ || \
+	  curl+ $(LEIN-COMP-DOWN-ALT)/zsh_completion.zsh > $@
 
 endif
