@@ -1,4 +1,4 @@
-CLJ-KONDO-VERSION ?= 2026.12.01
+CLJ-KONDO-VERSION ?= 2026.12.07
 # https://github.com/clj-kondo/clj-kondo
 
 ifndef CLJ-KONDO-LOADED

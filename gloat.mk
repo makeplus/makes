@@ -1,4 +1,4 @@
-GLOAT-VERSION ?= 0.1.96
+GLOAT-VERSION ?= 0.1.97
 # https://github.com/gloathub/gloat
 
 ifndef GLOAT-LOADED

@@ -1,4 +1,4 @@
-HELM-VERSION ?= 4.3.2
+HELM-VERSION ?= 4.3.3
 # https://github.com/helm/helm
 
 ifndef HELM-LOADED
