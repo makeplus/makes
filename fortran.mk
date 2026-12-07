@@ -1,4 +1,6 @@
 FPM-VERSION ?= 0.14.0
+# The GCC version in the names of the pre-built fpm binaries
+FPM-GCC ?= 14
 # https://github.com/fortran-lang/fpm
 
 ifndef FORTRAN-LOADED
@@ -29,7 +31,7 @@ SHELL-DEPS += $(FPM)
 
 ifdef FPM-OA-$(OS-ARCH)
 # Use pre-built binary
-FPM-NAME := fpm-$(FPM-VERSION)-$(FPM-OA-$(OS-ARCH))-gcc-12$(FPM-EXT)
+FPM-NAME := fpm-$(FPM-VERSION)-$(FPM-OA-$(OS-ARCH))-gcc-$(FPM-GCC)$(FPM-EXT)
 
 $(FPM): $(LOCAL-CACHE)/$(FPM-NAME)
 	cp $< $@
