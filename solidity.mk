@@ -1,4 +1,4 @@
-SOLIDITY-VERSION ?= 0.8.39
+SOLIDITY-VERSION ?= 0.9.0
 # https://github.com/argotorg/solidity
 
 ifndef SOLIDITY-LOADED
