@@ -25,10 +25,10 @@ missing =::
 - raku
 
 defn show-missing():
-  say: 'Check support missing:'
+  warn: 'Check support missing:'
   each name missing:
     url =: read("$name.mk") =~ /https:\/\/\S+/
-    say: format("* %-10s - %s" "$name.mk" url)
+    warn: format("* %-10s - %s" "$name.mk" url)
 
 version-re =: '[A-Z][A-Z0-9-]*-VERSION\s\?=\s(\d+\..*)\n'
 github-re =: '(?s:.*)(https://(www\.)?github\.com/[-\w]+/[-\w]+)\n'
@@ -41,6 +41,11 @@ tag-re =: +
   '[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$'
 
 files =: fs/glob('*.mk'):sort
+
+# A progress bar on one line of the terminal names the file being
+# checked. Nothing shows when stderr is not a terminal.
+tty? =: ipc/sh({:err :inherit} 'bash' '-c' 'test -t 2').exit == 0
+bar-width =: 30
 
 defn show-skipped():
   say: 'Version updates skipped:'
@@ -84,37 +89,44 @@ defn github-files():
     .remove(\(_.replace(/\.mk/).in?(missing)))
     .filter(\(_:read.re-find(parse-re)))
 
+# The report goes to stderr and only the update lines to stdout, so
+# version-update can capture the updates while the report shows live.
 defn show-versions():
-  say:
-  say: 'Checking current versions:'
-  show-java-version:
+  files =: github-files()
+  total =: files.# + 1
+  name-width =: max('java.mk'.# files.map(count)*)
+  when tty?: err("\n")
+  progress: 1 total name-width 'java.mk'
+  java =: check-java-version()
+  updates =:
+    reduce _ [] map-indexed(vector files):
+      fn(updates [i file]):
+        progress: (i + 2) total name-width file
+        update =: check-file(file)
+        if update: updates.conj(update) updates
+  when tty?: err("\n")
+  warn:
+  each update if(java updates.cons(java) updates):
+    say: format('%-20s  %-10s -> %-10s  %s' update*)
 
-  files =:
-    reduce _ [] github-files():
-      fn(files file):
-        _ ver url =:
-          file:read =~ parse-re
-        if ver:
-          then:
-            phrase =:
-              format "* %-13s - %s": file url
-            say: phrase
-            new =: ipc/sh-out('bash' '-c' cmd(file ver url)):lines:highest
-            if new:
-              if new != ver:
-                conj files: +[file ver new url]
-                else: files
-              else: files
-          else: files
+defn check-file(file):
+  _ ver url =: file:read =~ parse-re
+  when ver:
+    new =: ipc/sh-out('bash' '-c' cmd(file ver url)):lines:highest
+    when new && new != ver:
+      +[file ver new "$url/tags"]
 
-  each file files:
-    say: format('%-20s  %-10s -> %-10s  %s/tags' file*)
+defn progress(n total name-width file):
+  when tty?:
+    bar =: ('=' * ((n * bar-width) // total))
+    pattern =: +
+      "\rChecking versions [%-30s] %3d/%d %-" + name-width:S + 's'
+    err: format(pattern bar n total file)
 
 # Oracle's download headings contain the full GA version, unlike the
 # moving major-only download URLs. Do not use OpenJDK tags or EA builds.
-defn show-java-version():
+defn check-java-version():
   url =: 'https://www.oracle.com/java/technologies/downloads/'
-  say: format('* %-13s - %s' 'java.mk' url)
   page =: ipc/sh-out('curl' '-fsSL' '--max-time' '60' url)
   versions =:
     re-seq: /Java SE Development Kit\s+(\d+(?:\.\d+)*)\s+downloads/ page
@@ -131,7 +143,7 @@ defn show-java-version():
     archive =: "https://download.oracle.com/java/$major/$channel/"
     archive +=: +"jdk-" + new + '_linux-x64_bin.tar.gz'
     ipc/sh-out 'curl' '-fsIL' '--max-time' '60': archive
-    say: format('%-20s  %-10s -> %-10s  %s' 'java.mk' old new url)
+    =>: +['java.mk' old new url]
 
 defn version-key(version):
   version.split(/\./).map(\(format('%010d' _:I))).join('.')
@@ -143,9 +155,9 @@ defn show-by-hand():
             _:read.re-find(parse-re).1
             _:read.re-find(qr("https://www\.github\.com/.*"))]))
 
-  say: "\nCheck these by hand:"
+  warn: "\nCheck these by hand:"
   each file files:
-    say: format("* %-10s - %-11s - %s" file*)
+    warn: format("* %-10s - %-11s - %s" file*)
 
 # Prerelease tags sort below their release with a Debian style tilde.
 defn cmd(file ver url): |

@@ -3,8 +3,12 @@
 use: ipc
 
 defn main():
-  output =: ipc/sh-out('make' 'version-check')
-  say: output:chomp
+  ret =: ipc/sh({:err :inherit} 'make' 'version-check')
+  when ret.exit != 0:
+    die: 'make version-check failed'
+  output =: ret.out
+  when-not output.empty?():
+    say: output:chomp
   updates =: parse-updates(output)
   if updates.# > 0:
     then:
