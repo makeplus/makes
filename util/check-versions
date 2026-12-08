@@ -45,18 +45,19 @@ files =: fs/glob('*.mk'):sort
 defn show-skipped():
   say: 'Version updates skipped:'
   skipped =: skipped-files()
-  name-width =: max(skipped.map(count)*)
-  version-width =:
-    max(skipped.map(\(current-version(_).#))*)
-  pattern =: +
-    '%-' + name-width:S + 's  %-' +
-    version-width:S + 's  %s'
-  each file skipped:
-    version =: current-version(file)
-    url =: file:read =~ /https:\/\/\S+/
-    if url:
-      say: format(pattern file version url)
-      say: format(pattern file version '')
+  when seq(skipped):
+    name-width =: max(skipped.map(count)*)
+    version-width =:
+      max(skipped.map(\(current-version(_).#))*)
+    pattern =: +
+      '%-' + name-width:S + 's  %-' +
+      version-width:S + 's  %s'
+    each file skipped:
+      version =: current-version(file)
+      url =: file:read =~ /https:\/\/\S+/
+      if url:
+        say: format(pattern file version url)
+        say: format(pattern file version '')
 
 defn current-version(file):
   version =: file:read.re-find(current-version-re).1
@@ -98,7 +99,7 @@ defn show-versions():
             phrase =:
               format "* %-13s - %s": file url
             say: phrase
-            new =: ipc/shell(url:cmd).out:lines:highest
+            new =: ipc/sh-out('bash' '-c' cmd(file ver url)):lines:highest
             if new:
               if new != ver:
                 conj files: +[file ver new url]
@@ -146,19 +147,29 @@ defn show-by-hand():
   each file files:
     say: format("* %-10s - %-11s - %s" file*)
 
-defn cmd(url): |
+# Prerelease tags sort below their release with a Debian style tilde.
+defn cmd(file ver url): |
   git ls-remote \
       --tags \
       $url | \
     cut -d/ -f3 | \
-    grep -E '$(release-tag-re(url))' | \
+    grep -E '$(release-tag-re(file ver url))' | \
     sed -E 's/^(Cabal-v|pandoc-cli-|bun-v|OTP-|[a-z]+-?)//; s/\.ROLLING$//' | \
-    sort -V
+    sed 's/-/~/' | \
+    sort -V | \
+    sed 's/~/-/'
 
-defn release-tag-re(url):
-  if url == 'https://github.com/k0sproject/k0s': +
-    '^v[0-9]+\.[0-9]+\.[0-9]+\+k0s\.[0-9]+$'
-    tag-re
+k0s-url =: 'https://github.com/k0sproject/k0s'
+
+# A ys-N.mk module follows its own major, and the prereleases of that
+# major while it is pinned to one.
+defn release-tag-re(file ver url):
+  major =: file =~ /^ys-(\d+)\.mk$/
+  pre =: if(re-find(/-/ ver) '(-[a-z]+\.[0-9]+)?' '')
+  cond:
+    url == k0s-url: '^v[0-9]+\.[0-9]+\.[0-9]+\+k0s\.[0-9]+$'
+    major: str('^' major.1 '\.[0-9]+\.[0-9]+' pre '$')
+    else: tag-re
 
 defn highest(list):
   list.filter(\(_)).$

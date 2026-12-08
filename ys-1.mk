@@ -6,6 +6,7 @@
 # YS_USE_UNSTABLE_VERSION names its exact version. This module does not
 # set it; the user opts in.
 YS-1-VERSION ?= 1.0.0-alpha.1
+# https://github.com/yaml/yamlscript
 
 ifndef YS-1-LOADED
 YS-1-LOADED := true

@@ -39,7 +39,7 @@ my $ys = abs_path($ENV{YS} or die 'Run through make test');
 open my $fh, '<', 'util/check-versions' or die $!;
 my $code = do { local $/; <$fh> };
 # Isolate the real selection functions without querying unrelated projects.
-$code =~ s/defn main\(mode=nil\):.*?\nmissing =::/defn main():\n  say: ipc\/shell(cmd('https:\/\/github.com\/k0sproject\/k0s')).out:chomp\n\nmissing =::/s;
+$code =~ s/defn main\(mode=nil\):.*?\nmissing =::/defn main():\n  say: ipc\/sh-out('bash' '-c' cmd('k0s.mk' '1.2.3+k0s.9' 'https:\/\/github.com\/k0sproject\/k0s'))\n\nmissing =::/s;
 write_file("$tmp/check", $code);
 mkdir "$tmp/bin" or die $!;
 write_file("$tmp/bin/git", <<'GIT');

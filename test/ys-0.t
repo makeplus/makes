@@ -22,7 +22,7 @@ inspect:
 	  'count=\$(words \$(filter \$(YS),\$(SHELL-DEPS)))'
 MAKE
 
-ver=0.3.7
+ver=$(perl -ne 'print $1 if /^YS-0-VERSION \?= (\S+)/' "$ROOT/ys-0.mk")
 alt=0.3.6
 down=https://github.com/yaml/yamlscript/releases/download
 

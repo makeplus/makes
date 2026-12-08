@@ -1,7 +1,8 @@
 # The v0 track of ys (0.x releases). A shim over yamlscript.mk for
 # in-1: `in-1 ys-0` installs ys-<version>, ys-0 and ys. Makefiles
 # include yamlscript.mk directly.
-YS-0-VERSION ?= 0.3.9
+YS-0-VERSION ?= 0.3.8
+# https://github.com/yaml/yamlscript
 
 ifndef YS-0-LOADED
 YS-0-LOADED := true
