@@ -1,4 +1,4 @@
-GO-VERSION ?= 1.27.4
+GO-VERSION ?= 1.27.5
 # https://github.com/golang/go
 
 ifndef GO-LOADED
