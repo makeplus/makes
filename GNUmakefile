@@ -56,6 +56,11 @@ version-check:
 
 version-update:
 	$Q $(MAKE) --no-pr -f makefile.mk shell WITH=yamlscript CMD='util/version-update'
+ifdef push
+	$Q git add .
+	$Q git diff --cached --quiet || git commit -m 'Update versions'
+	$Q git push $(remote) HEAD:main
+endif
 
 version-update-skipped:
 	util/check-versions --skipped
