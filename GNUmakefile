@@ -55,6 +55,9 @@ version-check:
 	util/check-versions
 
 version-update:
+ifdef push
+	git pull --rebase --autostash $(remote) main
+endif
 	$Q $(MAKE) --no-pr -f makefile.mk shell WITH=yamlscript CMD='util/version-update'
 ifdef push
 	git add .
