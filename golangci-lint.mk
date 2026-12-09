@@ -1,4 +1,4 @@
-GOLANGCI-LINT-VERSION ?= 2.15.0
+GOLANGCI-LINT-VERSION ?= 2.16.0
 # https://github.com/golangci/golangci-lint
 
 ifndef GOLANGCI-LINT-LOADED

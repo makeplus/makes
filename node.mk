@@ -1,4 +1,4 @@
-NODE-VERSION ?= 26.14.0
+NODE-VERSION ?= 26.15.0
 # https://github.com/nodejs/node
 
 ifndef NODE-LOADED

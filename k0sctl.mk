@@ -1,4 +1,4 @@
-K0SCTL-VERSION ?= 0.34.0
+K0SCTL-VERSION ?= 0.35.0
 # https://github.com/k0sproject/k0sctl
 
 ifndef K0SCTL-LOADED

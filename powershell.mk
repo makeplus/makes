@@ -1,4 +1,4 @@
-POWERSHELL-VERSION ?= 7.7.0
+POWERSHELL-VERSION ?= 7.7.1
 # https://github.com/PowerShell/PowerShell
 
 ifndef POWERSHELL-LOADED
