@@ -92,7 +92,7 @@ endif
 # Install rules:
 $(GO):: $(LOCAL-CACHE)/$(GO-TAR)
 ifeq (windows,$(OS-NAME))
-	$Q cd $(LOCAL-ROOT) && unzip -q cache/$(GO-TAR)
+	$Q cd $(LOCAL-ROOT) && "$$(cygpath -uS)/tar.exe" -xf cache/$(GO-TAR)
 else
 	$Q cd $(LOCAL-ROOT) && tar -xzf cache/$(GO-TAR)
 endif
