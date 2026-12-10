@@ -1,4 +1,4 @@
-YAMLSCHEMA-VERSION ?= 0.1.12
+YAMLSCHEMA-VERSION ?= 0.2.0
 # https://github.com/yaml/yamlschema
 
 ifndef YAMLSCHEMA-LOADED
