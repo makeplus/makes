@@ -1,4 +1,4 @@
-GH-VERSION ?= 2.106.1
+GH-VERSION ?= 2.107.0
 # https://github.com/cli/cli
 
 ifndef GH-LOADED

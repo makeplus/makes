@@ -1,4 +1,4 @@
-K0S-VERSION ?= 1.37.3+k0s.0
+K0S-VERSION ?= 1.37.4+k0s.0
 # https://github.com/k0sproject/k0s
 
 ifndef K0S-LOADED

@@ -1,4 +1,4 @@
-TREALLA-VERSION ?= 4.0.38
+TREALLA-VERSION ?= 4.0.42
 # https://github.com/trealla-prolog/trealla
 
 ifndef PROLOG-LOADED
