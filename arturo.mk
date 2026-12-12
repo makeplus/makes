@@ -1,4 +1,4 @@
-ARTURO-VERSION ?= 0.10.0
+ARTURO-VERSION ?= 0.11.0
 
 # XXX Needs these. Need to auto-install:
 # sudo apt install libwebkit2gtk-4.1-dev
