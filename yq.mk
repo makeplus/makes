@@ -1,4 +1,4 @@
-YQ-VERSION ?= 4.54.3
+YQ-VERSION ?= 4.55.1
 
 ifndef YQ-LOADED
 YQ-LOADED := true
