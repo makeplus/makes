@@ -1,4 +1,4 @@
-FUTHARK-VERSION ?= 0.29.1
+FUTHARK-VERSION ?= 0.30.1
 # https://github.com/diku-dk/futhark
 
 ifndef FUTHARK-LOADED

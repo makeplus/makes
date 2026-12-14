@@ -1,4 +1,4 @@
-NIM-VERSION ?= 2.4.2
+NIM-VERSION ?= 2.4.4
 # https://github.com/nim-lang/Nim
 
 ifndef NIM-LOADED
