@@ -1,4 +1,4 @@
-NONO-VERSION ?= 0.83.0
+NONO-VERSION ?= 0.84.0
 # https://github.com/always-further/nono
 
 ifndef NONO-LOADED
