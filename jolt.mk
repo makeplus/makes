@@ -1,4 +1,4 @@
-JOLT-VERSION ?= 0.8.34
+JOLT-VERSION ?= 0.8.35
 # https://github.com/jolt-lang/jolt
 
 ifndef JOLT-LOADED
