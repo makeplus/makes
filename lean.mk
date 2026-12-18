@@ -1,4 +1,4 @@
-LEAN-VERSION ?= 4.37.0
+LEAN-VERSION ?= 4.37.1
 # https://github.com/leanprover/lean4
 
 ifndef LEAN-LOADED
