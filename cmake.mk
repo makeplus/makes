@@ -1,4 +1,4 @@
-CMAKE-VERSION ?= 4.5.1
+CMAKE-VERSION ?= 4.5.2
 # https://github.com/Kitware/CMake
 
 ifndef CMAKE-LOADED
