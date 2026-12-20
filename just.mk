@@ -1,4 +1,4 @@
-JUST-VERSION ?= 1.59.0
+JUST-VERSION ?= 1.60.0
 # https://github.com/casey/just
 
 ifndef JUST-LOADED
