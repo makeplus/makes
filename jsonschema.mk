@@ -1,4 +1,4 @@
-JSONSCHEMA-VERSION ?= 17.3.3
+JSONSCHEMA-VERSION ?= 17.3.4
 # https://github.com/sourcemeta/jsonschema
 
 ifndef JSONSCHEMA-LOADED
