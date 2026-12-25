@@ -1,4 +1,4 @@
-RUST-VERSION ?= 1.100.1
+RUST-VERSION ?= 1.101.0
 # https://github.com/rust-lang/rust
 
 ifndef RUST-LOADED

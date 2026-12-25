@@ -1,4 +1,4 @@
-ASDF-VERSION ?= 0.20.2
+ASDF-VERSION ?= 0.20.3
 # https://github.com/asdf-vm/asdf
 
 ifndef ASDF-LOADED
