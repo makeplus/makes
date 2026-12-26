@@ -1,4 +1,4 @@
-RUBY-VERSION ?= 4.0.10
+RUBY-VERSION ?= 4.1.0
 # https://github.com/jdx/ruby
 
 ifndef RUBY-LOADED
