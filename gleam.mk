@@ -1,4 +1,4 @@
-GLEAM-VERSION ?= 1.19.2
+GLEAM-VERSION ?= 1.20.0
 # https://github.com/gleam-lang/gleam
 
 ifndef GLEAM-LOADED

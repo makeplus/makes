@@ -1,4 +1,4 @@
-KSON-VERSION ?= 0.4.0
+KSON-VERSION ?= 0.4.0.1
 # https://github.com/kson-org/kson
 
 ifndef KSON-LOADED
