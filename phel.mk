@@ -1,4 +1,4 @@
-PHEL-VERSION ?= 1.0.0
+PHEL-VERSION ?= 1.1.0
 # https://github.com/phel-lang/phel-lang
 
 ifndef PHEL-LOADED
